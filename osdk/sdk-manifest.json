@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-422-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco4223",
+  "ontologySha256": "71b17bc6fe7a155edffab9c1cc14af82db9b00d55ac9ae86d00c407b616f7da2",
+  "ontologyMetadataSha256": "e0bb145d504b9778df54efaf957d168cb6ee3f0ab7f0c581f6f9990e637e7c20",
+  "sdkTreeSha256": "8bc63862f18fa19c1fa0ecb9a3c5de1da0122b1673177862a517d8f867aaef7e",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "3816585250e1972184a8cd9598461ad13b81217472a984ba40c3ad84128e988f"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "944da41cc5dc11358bb50c79680c69b100f94adbdd6b1fe0c73523c69c1d9d40"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "be70e995c004d2869d7af3c7c31051580780361e11e85d6f2a422bed218f7690"
+    },
+    {
+      "path": "sdk/ontology/actions/addDoNotCall.ts",
+      "sha256": "0e0ebb18b337aac9699f6dda3d9a931b2afea651acbb6500fa9a5aca33a0e3e8"
+    },
+    {
+      "path": "sdk/ontology/actions/approveGovernanceDecision.ts",
+      "sha256": "a6838dc066b1787cdffb0d8b0e1b31c8ed541597413a35616d015effde9795b3"
+    },
+    {
+      "path": "sdk/ontology/actions/placeOutboundCall.ts",
+      "sha256": "7eeae75378531af8c57414d3e6675c5dcf6eaa9f2420ca4b4fb1f6eb2572aab6"
+    },
+    {
+      "path": "sdk/ontology/actions/registerExtension.ts",
+      "sha256": "78a966a79f59fc622d079c785a7840ed40662f6aae41141a6958364d5c1d525d"
+    },
+    {
+      "path": "sdk/ontology/actions/routeInboundCall.ts",
+      "sha256": "bbabdf79afbbe7eb25dced663c2f957ec6e3eef130c5600bb7c406acb271ade8"
+    },
+    {
+      "path": "sdk/ontology/actions/sealAuditEntry.ts",
+      "sha256": "6258aa01c3dab9170c790de86d63e3c83d1e281f08330f4d31e644cbeec04880"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "7830be453328c5bca5f7d01911c5d1ea52009d429464eb12b401334dd7c5765a"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "53f5271f42ebe67f53aaf514c5c29448822cfe9541e26cc0b9bec9cc61e04ef6"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "9caf125c98e12c82ffae6406efec06719c83b94524c01f53fbf74254e9953bd0"
+    },
+    {
+      "path": "sdk/ontology/objects/CallRoutingRecord.ts",
+      "sha256": "64d37ffa1ac9caaaa09527d246ad533763acf02f1a01618a889083422dca8972"
+    },
+    {
+      "path": "sdk/ontology/objects/DoNotCallEntry.ts",
+      "sha256": "2c609b284c6c7daade9cc47ead53c85b5387a12dfda13003463101df0a994c6b"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernanceDecision.ts",
+      "sha256": "6960250916a17043a3c796838d3bf3ce29238bc244f718acf3798064bf656f22"
+    },
+    {
+      "path": "sdk/ontology/objects/RegisteredExtension.ts",
+      "sha256": "c74b8e127b84e60c6eae459282afd636b9ea8172cba3380f70a90643359d0cd9"
+    },
+    {
+      "path": "sdk/ontology/objects/SwitchboardOperator.ts",
+      "sha256": "07daf41cf8518bc1922b62d22a33c03688fbd40bf7aa77901010d239d9336ec0"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
