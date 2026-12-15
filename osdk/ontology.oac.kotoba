@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-4223
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.communityswitchboardcallhandling.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-4223")
+  (:iri-base "https://itonami.cloud/ns/community-switchboard-call-handling#")
+
+  (class :community-switchboard-call-handling/CallRoutingRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:community-switchboard-call-handling/DomainGovernedArtifact])
+    (:primary-key :community-switchboard-call-handling/routingId)
+    (:required [:community-switchboard-call-handling/routingId :community-switchboard-call-handling/callDirection :community-switchboard-call-handling/originatingNumber :community-switchboard-call-handling/destinationExtension :community-switchboard-call-handling/callTimestamp :community-switchboard-call-handling/disposition :community-switchboard-call-handling/callDurationSeconds])
+    (:invariant "destinationExtension ∈ registeredExtensionsSet")
+    (:meaning "Hard invariant enforcing that inbound call destinations must be members of the registered extensions set."))
+
+  (class :community-switchboard-call-handling/RegisteredExtension
+    (:extends [:kotoba/Resource])
+    (:implements [:community-switchboard-call-handling/DomainGovernedArtifact])
+    (:primary-key :community-switchboard-call-handling/extensionId)
+    (:required [:community-switchboard-call-handling/extensionId :community-switchboard-call-handling/extensionNumber :community-switchboard-call-handling/displayName :community-switchboard-call-handling/isActive :community-switchboard-call-handling/registrationTimestamp :community-switchboard-call-handling/priorityLevel :community-switchboard-call-handling/routingId])
+    (:invariant "originatingNumber ∉ doNotCallSet")
+    (:meaning "Hard invariant enforcing that outbound call numbers must not be members of the do-not-call set."))
+
+  (class :community-switchboard-call-handling/DoNotCallEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:community-switchboard-call-handling/DomainGovernedArtifact])
+    (:primary-key :community-switchboard-call-handling/exclusionId)
+    (:required [:community-switchboard-call-handling/exclusionId :community-switchboard-call-handling/excludedNumber :community-switchboard-call-handling/reasonCode :community-switchboard-call-handling/effectiveTimestamp :community-switchboard-call-handling/expiryTimestamp :community-switchboard-call-handling/isActive :community-switchboard-call-handling/routingId])
+    (:invariant "decisionOutcome ∈ {'commit', 'hold'} ∧ (hold → humanApprovalRequired = true)")
+    (:meaning "Governance gate that evaluates routing decisions and produces commit or hold outcomes with optional human-approval interrupt."))
+
+  (class :community-switchboard-call-handling/SwitchboardOperator
+    (:extends [:kotoba/Resource])
+    (:implements [:community-switchboard-call-handling/DomainGovernedArtifact])
+    (:primary-key :community-switchboard-call-handling/operatorId)
+    (:required [:community-switchboard-call-handling/operatorId :community-switchboard-call-handling/operatorName :community-switchboard-call-handling/shiftStart :community-switchboard-call-handling/shiftEnd :community-switchboard-call-handling/certificationLevel :community-switchboard-call-handling/isOnDuty :community-switchboard-call-handling/routingId])
+    (:invariant "∀ entry: entry.isImmutable = true → entry.hashChain = hash(previousEntry)")
+    (:meaning "Ensures audit ledger entries are append-only and tamper-evident via hash chaining."))
+
+  (class :community-switchboard-call-handling/GovernanceDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:community-switchboard-call-handling/DomainGovernedArtifact])
+    (:primary-key :community-switchboard-call-handling/decisionId)
+    (:required [:community-switchboard-call-handling/decisionId :community-switchboard-call-handling/decisionOutcome :community-switchboard-call-handling/governorTimestamp :community-switchboard-call-handling/invariantViolations :community-switchboard-call-handling/humanApprovalRequired :community-switchboard-call-handling/confidenceScore :community-switchboard-call-handling/routingId])
+    (:invariant "handledByOperator → operator.isOnDuty = true ∧ shiftStart ≤ callTimestamp ≤ shiftEnd")
+    (:meaning "Ensures only on-duty operators can be assigned to handle active call routing records."))
+
+  (class :community-switchboard-call-handling/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:community-switchboard-call-handling/DomainGovernedArtifact])
+    (:primary-key :community-switchboard-call-handling/ledgerEntryId)
+    (:required [:community-switchboard-call-handling/ledgerEntryId :community-switchboard-call-handling/actionType :community-switchboard-call-handling/actorId :community-switchboard-call-handling/ledgerTimestamp :community-switchboard-call-handling/hashChain :community-switchboard-call-handling/isImmutable :community-switchboard-call-handling/decisionId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable ledger entry recording a switchboard action for compliance and traceability."))
+
+  (relation :community-switchboard-call-handling/routesToExtension
+    (:from :community-switchboard-call-handling/CallRoutingRecord)
+    (:to :community-switchboard-call-handling/RegisteredExtension)
+    (:foreign-key :community-switchboard-call-handling/routingId))
+
+  (relation :community-switchboard-call-handling/excludesOutboundNumber
+    (:from :community-switchboard-call-handling/CallRoutingRecord)
+    (:to :community-switchboard-call-handling/DoNotCallEntry)
+    (:foreign-key :community-switchboard-call-handling/routingId))
+
+  (relation :community-switchboard-call-handling/handledByOperator
+    (:from :community-switchboard-call-handling/CallRoutingRecord)
+    (:to :community-switchboard-call-handling/SwitchboardOperator)
+    (:foreign-key :community-switchboard-call-handling/routingId))
+
+  (relation :community-switchboard-call-handling/governedDecision
+    (:from :community-switchboard-call-handling/CallRoutingRecord)
+    (:to :community-switchboard-call-handling/GovernanceDecision)
+    (:foreign-key :community-switchboard-call-handling/routingId))
+
+  (relation :community-switchboard-call-handling/loggedInLedger
+    (:from :community-switchboard-call-handling/GovernanceDecision)
+    (:to :community-switchboard-call-handling/AuditLedgerEntry)
+    (:foreign-key :community-switchboard-call-handling/decisionId))
+
+  (action :community-switchboard-call-handling/route-inbound-call
+    (:target :community-switchboard-call-handling/CallRoutingRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Routes an inbound call to a registered extension, enforcing extension membership as a hard invariant."))
+
+  (action :community-switchboard-call-handling/place-outbound-call
+    (:target :community-switchboard-call-handling/CallRoutingRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates an outbound call, enforcing do-not-call exclusion as a hard invariant before dialing."))
+
+  (action :community-switchboard-call-handling/register-extension
+    (:target :community-switchboard-call-handling/RegisteredExtension)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new phone extension in the switchboard directory with priority and activation settings."))
+
+  (action :community-switchboard-call-handling/add-do-not-call
+    (:target :community-switchboard-call-handling/DoNotCallEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Adds a phone number to the do-not-call exclusion set with a reason code and effective date."))
+
+  (action :community-switchboard-call-handling/approve-governance-decision
+    (:target :community-switchboard-call-handling/GovernanceDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approves a held governance decision for commit, satisfying the human-approval interrupt requirement."))
+
+  (action :community-switchboard-call-handling/seal-audit-entry
+    (:target :community-switchboard-call-handling/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Seals an audit ledger entry as immutable, computing the hash chain link for tamper-evidence."))
+
+)
