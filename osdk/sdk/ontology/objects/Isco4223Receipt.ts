@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CallRoutingRecord } from './CallRoutingRecord.js';
+import type { Isco4223SchemeEntry } from './Isco4223SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SwitchboardOperator {
+export namespace Isco4223Receipt {
   export type PropertyKeys =
-    | 'certificationLevel'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOnDuty'
-    | 'operatorId'
-    | 'operatorName'
-    | 'routingId'
-    | 'shiftEnd'
-    | 'shiftStart'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly operatorAssignments: $SingleLinkAccessor<CallRoutingRecord>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco4223SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CertificationLevel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly certificationLevel: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,39 +70,39 @@ export namespace SwitchboardOperator {
     /**
      *   property status: active
      *
-     *   display name: 'IsOnDuty'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isOnDuty: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperatorId'
+     *   display name: 'ReceiptId'
      */
-    readonly operatorId: $PropType['string'];
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'OperatorName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly operatorName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RoutingId'
+     *   display name: 'RootCid'
      */
-    readonly routingId: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShiftEnd'
+     *   display name: 'SchemeEntryId'
      */
-    readonly shiftEnd: $PropType['timestamp'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShiftStart'
+     *   display name: 'StorageBackend'
      */
-    readonly shiftStart: $PropType['timestamp'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace SwitchboardOperator {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SwitchboardOperator, SwitchboardOperator.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco4223Receipt, Isco4223Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SwitchboardOperator.Props = keyof SwitchboardOperator.Props,
-  > = $Osdk.Instance<SwitchboardOperator, OPTIONS, K>;
+    K extends keyof Isco4223Receipt.Props = keyof Isco4223Receipt.Props,
+  > = $Osdk.Instance<Isco4223Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SwitchboardOperator.Props = keyof SwitchboardOperator.Props,
+    K extends keyof Isco4223Receipt.Props = keyof Isco4223Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SwitchboardOperator extends $ObjectTypeDefinition {
+export interface Isco4223Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SwitchboardOperator';
-  primaryKeyApiName: 'operatorId';
+  apiName: 'Isco4223Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SwitchboardOperator.ObjectSet;
-    props: SwitchboardOperator.Props;
-    linksType: SwitchboardOperator.Links;
-    strictProps: SwitchboardOperator.StrictProps;
-    requiredProps: 'operatorId';
-    apiName: 'SwitchboardOperator';
-    description: 'A human operator assigned to handle calls on the switchboard, with shift and certification metadata.';
-    displayName: 'Switchboard Operator';
+    objectSet: Isco4223Receipt.ObjectSet;
+    props: Isco4223Receipt.Props;
+    linksType: Isco4223Receipt.Links;
+    strictProps: Isco4223Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco4223Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-4223.';
+    displayName: 'ISCO-4223 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,24 @@ export interface SwitchboardOperator extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      operatorAssignments: $ObjectMetadata.Link<CallRoutingRecord, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco4223SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'operatorId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CertificationLevel'
+       *   display name: 'CanonicalTargetId'
        */
-      certificationLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,39 +205,39 @@ export interface SwitchboardOperator extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOnDuty'
+       *   display name: 'OntologyVerificationState'
        */
-      isOnDuty: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatorId'
+       *   display name: 'ReceiptId'
        */
-      operatorId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatorName'
+       *   display name: 'RepositoryAnchorId'
        */
-      operatorName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RoutingId'
+       *   display name: 'RootCid'
        */
-      routingId: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShiftEnd'
+       *   display name: 'SchemeEntryId'
        */
-      shiftEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShiftStart'
+       *   display name: 'StorageBackend'
        */
-      shiftStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface SwitchboardOperator extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.SwitchboardOperator';
+    rid: 'ri.Isco4223Receipt';
     status: 'ACTIVE';
-    titleProperty: 'operatorId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SwitchboardOperator = {
+export const Isco4223Receipt = {
   type: 'object',
-  apiName: 'SwitchboardOperator',
+  apiName: 'Isco4223Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'operatorId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SwitchboardOperator',
+    rid: 'ri.Isco4223Receipt',
   },
-} satisfies SwitchboardOperator & { internalDoNotUseMetadata: { rid: string } } as SwitchboardOperator;
+} satisfies Isco4223Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco4223Receipt;

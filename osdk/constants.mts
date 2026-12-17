@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-4223" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-422-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.communityswitchboardcallhandling" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco4223" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco4223" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Community Switchboard & Call Handling" as const;
-export const ONTOLOGY_SUMMARY = "ISCO-08 4223 ontology for telephone switchboard operations covering call routing, extension management, do-not-call enforcement, and governance of inbound/outbound call handling." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/community-switchboard-call-handling-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-4223 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-4223: cloud-itonami-isco-4223" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco4223ToRepositoryAnchor",
+    "fromObject": "Isco4223SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco4223ToCanonicalParent",
+    "fromObject": "Isco4223SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 7 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-4223-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "CallRoutingRecord": "routingId",
-  "RegisteredExtension": "extensionId",
-  "DoNotCallEntry": "exclusionId",
-  "SwitchboardOperator": "operatorId",
-  "GovernanceDecision": "decisionId",
-  "AuditLedgerEntry": "ledgerEntryId"
+  "Isco4223SchemeEntry": "schemeEntryId",
+  "Isco4223ConceptNode": "conceptNodeId",
+  "Isco4223CrosswalkEdge": "crosswalkEdgeId",
+  "Isco4223Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "route-inbound-call": {
-    "objectType": "CallRoutingRecord",
-    "primaryKey": "routingId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco4223SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "place-outbound-call": {
-    "objectType": "CallRoutingRecord",
-    "primaryKey": "routingId"
+  "register-concept-node": {
+    "objectType": "Isco4223ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "register-extension": {
-    "objectType": "RegisteredExtension",
-    "primaryKey": "extensionId"
-  },
-  "add-do-not-call": {
-    "objectType": "DoNotCallEntry",
-    "primaryKey": "exclusionId"
-  },
-  "approve-governance-decision": {
-    "objectType": "GovernanceDecision",
-    "primaryKey": "decisionId"
-  },
-  "seal-audit-entry": {
-    "objectType": "AuditLedgerEntry",
-    "primaryKey": "ledgerEntryId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco4223CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
