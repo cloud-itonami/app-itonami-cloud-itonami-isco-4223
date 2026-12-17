@@ -8,44 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace routeInboundCall {
+export namespace confirmTaxonomyScheme {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    callDirection: {
-      displayName: 'CallDirection';
+    canonicalParentScheme: {
+      displayName: 'CanonicalParentScheme';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    callDurationSeconds: {
-      displayName: 'CallDurationSeconds';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
-    callTimestamp: {
-      displayName: 'CallTimestamp';
+    codebookDigest: {
+      displayName: 'CodebookDigest';
       multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
+      nullable: false;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    destinationExtension: {
-      displayName: 'DestinationExtension';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    disposition: {
-      displayName: 'Disposition';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -65,14 +53,32 @@ export namespace routeInboundCall {
       nullable: false;
       type: 'string';
     };
-    originatingNumber: {
-      displayName: 'OriginatingNumber';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    revisionLabel: {
+      displayName: 'RevisionLabel';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeCode: {
+      displayName: 'SchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    routingId: {
-      displayName: 'RoutingId';
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,20 +98,16 @@ export namespace routeInboundCall {
   };
 
   /**
-   * Routes an inbound call to a registered extension, enforcing extension membership as a hard invariant.
+   * Confirm ISCO-4223 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
    */
   export interface Params {
-    readonly callDirection: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalParentScheme: ActionParam.PrimitiveType<'string'>;
 
-    readonly callDurationSeconds?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly callTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly codebookDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly destinationExtension: ActionParam.PrimitiveType<'string'>;
-
-    readonly disposition?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -113,9 +115,15 @@ export namespace routeInboundCall {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly originatingNumber: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly routingId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly revisionLabel?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly schemeCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly schemeEntryId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +133,70 @@ export namespace routeInboundCall {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Routes an inbound call to a registered extension, enforcing extension membership as a hard invariant.
+     * Confirm ISCO-4223 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: routeInboundCall.Params,
+      args: confirmTaxonomyScheme.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<routeInboundCall.Params>,
+      args: ReadonlyArray<confirmTaxonomyScheme.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Routes an inbound call to a registered extension, enforcing extension membership as a hard invariant.
+ * Confirm ISCO-4223 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} callDirection
- * @param {ActionParam.PrimitiveType<"integer">} [callDurationSeconds]
- * @param {ActionParam.PrimitiveType<"timestamp">} [callTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} canonicalParentScheme
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} codebookDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} destinationExtension
- * @param {ActionParam.PrimitiveType<"string">} [disposition]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} originatingNumber
- * @param {ActionParam.PrimitiveType<"string">} routingId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [revisionLabel]
+ * @param {ActionParam.PrimitiveType<"string">} schemeCode
+ * @param {ActionParam.PrimitiveType<"string">} schemeEntryId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface routeInboundCall extends ActionDefinition<routeInboundCall.Signatures> {
+export interface confirmTaxonomyScheme extends ActionDefinition<confirmTaxonomyScheme.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'routeInboundCall';
-    description: 'Routes an inbound call to a registered extension, enforcing extension membership as a hard invariant.';
-    displayName: 'Route Inbound Call';
+    apiName: 'confirmTaxonomyScheme';
+    description: 'Confirm ISCO-4223 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.';
+    displayName: 'Confirm Taxonomy Scheme';
     modifiedEntities: {
-      CallRoutingRecord: {
+      Isco4223SchemeEntry: {
         created: true;
         modified: false;
       };
     };
-    parameters: routeInboundCall.ParamsDefinition;
-    rid: 'ri.action.route-inbound-call';
+    parameters: confirmTaxonomyScheme.ParamsDefinition;
+    rid: 'ri.action.confirm-taxonomy-scheme';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'route-inbound-call';
+    unsanitizedApiName: 'confirm-taxonomy-scheme';
 
-    signatures: routeInboundCall.Signatures;
+    signatures: confirmTaxonomyScheme.Signatures;
   };
-  apiName: 'routeInboundCall';
+  apiName: 'confirmTaxonomyScheme';
   type: 'action';
-  unsanitizedApiName: 'route-inbound-call';
+  unsanitizedApiName: 'confirm-taxonomy-scheme';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const routeInboundCall: routeInboundCall = {
-  apiName: 'routeInboundCall',
+export const confirmTaxonomyScheme: confirmTaxonomyScheme = {
+  apiName: 'confirmTaxonomyScheme',
   type: 'action',
-  unsanitizedApiName: 'route-inbound-call',
+  unsanitizedApiName: 'confirm-taxonomy-scheme',
   osdkMetadata: $osdkMetadata,
 };

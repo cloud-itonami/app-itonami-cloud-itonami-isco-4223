@@ -1,6 +1,6 @@
-export { AuditLedgerEntry } from './objects/AuditLedgerEntry.js';
-export { CallRoutingRecord } from './objects/CallRoutingRecord.js';
-export { DoNotCallEntry } from './objects/DoNotCallEntry.js';
-export { GovernanceDecision } from './objects/GovernanceDecision.js';
-export { RegisteredExtension } from './objects/RegisteredExtension.js';
-export { SwitchboardOperator } from './objects/SwitchboardOperator.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco4223ConceptNode } from './objects/Isco4223ConceptNode.js';
+export { Isco4223CrosswalkEdge } from './objects/Isco4223CrosswalkEdge.js';
+export { Isco4223Receipt } from './objects/Isco4223Receipt.js';
+export { Isco4223SchemeEntry } from './objects/Isco4223SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

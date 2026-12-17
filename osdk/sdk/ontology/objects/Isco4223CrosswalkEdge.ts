@@ -1,10 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RegisteredExtension } from './RegisteredExtension.js';
-import type { DoNotCallEntry } from './DoNotCallEntry.js';
-import type { SwitchboardOperator } from './SwitchboardOperator.js';
-import type { GovernanceDecision } from './GovernanceDecision.js';
+import type { Isco4223ConceptNode } from './Isco4223ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,48 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CallRoutingRecord {
+export namespace Isco4223CrosswalkEdge {
   export type PropertyKeys =
-    | 'callDirection'
-    | 'callDurationSeconds'
-    | 'callTimestamp'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'destinationExtension'
-    | 'disposition'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'originatingNumber'
-    | 'routingId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly excludedCalls: DoNotCallEntry.ObjectSet;
-    readonly governedRoutings: GovernanceDecision.ObjectSet;
-    readonly handledCalls: SwitchboardOperator.ObjectSet;
-    readonly routedCalls: RegisteredExtension.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco4223ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CallDirection'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly callDirection: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CallDurationSeconds'
+     *   display name: 'ConceptNodeId'
      */
-    readonly callDurationSeconds: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CallTimestamp'
-     */
-    readonly callTimestamp: $PropType['timestamp'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,15 +58,9 @@ export namespace CallRoutingRecord {
     /**
      *   property status: active
      *
-     *   display name: 'DestinationExtension'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly destinationExtension: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Disposition'
-     */
-    readonly disposition: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -99,15 +82,33 @@ export namespace CallRoutingRecord {
     /**
      *   property status: active
      *
-     *   display name: 'OriginatingNumber'
+     *   display name: 'MappingRelation'
      */
-    readonly originatingNumber: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RoutingId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly routingId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,35 +124,35 @@ export namespace CallRoutingRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CallRoutingRecord, CallRoutingRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco4223CrosswalkEdge, Isco4223CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CallRoutingRecord.Props = keyof CallRoutingRecord.Props,
-  > = $Osdk.Instance<CallRoutingRecord, OPTIONS, K>;
+    K extends keyof Isco4223CrosswalkEdge.Props = keyof Isco4223CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco4223CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CallRoutingRecord.Props = keyof CallRoutingRecord.Props,
+    K extends keyof Isco4223CrosswalkEdge.Props = keyof Isco4223CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CallRoutingRecord extends $ObjectTypeDefinition {
+export interface Isco4223CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CallRoutingRecord';
-  primaryKeyApiName: 'routingId';
+  apiName: 'Isco4223CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CallRoutingRecord.ObjectSet;
-    props: CallRoutingRecord.Props;
-    linksType: CallRoutingRecord.Links;
-    strictProps: CallRoutingRecord.StrictProps;
-    requiredProps: 'routingId';
-    apiName: 'CallRoutingRecord';
-    description: 'An inbound or outbound call event processed by the switchboard, carrying routing metadata and disposition.';
-    displayName: 'Call Routing Record';
+    objectSet: Isco4223CrosswalkEdge.ObjectSet;
+    props: Isco4223CrosswalkEdge.Props;
+    linksType: Isco4223CrosswalkEdge.Links;
+    strictProps: Isco4223CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco4223CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-4223 concepts to external registries.';
+    displayName: 'ISCO-4223 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -159,39 +160,30 @@ export interface CallRoutingRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      excludedCalls: $ObjectMetadata.Link<DoNotCallEntry, true>;
-      governedRoutings: $ObjectMetadata.Link<GovernanceDecision, true>;
-      handledCalls: $ObjectMetadata.Link<SwitchboardOperator, true>;
-      routedCalls: $ObjectMetadata.Link<RegisteredExtension, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco4223ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'routingId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CallDirection'
+       *   display name: 'CanonicalTargetId'
        */
-      callDirection: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CallDurationSeconds'
+       *   display name: 'ConceptNodeId'
        */
-      callDurationSeconds: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CallTimestamp'
-       */
-      callTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,15 +193,9 @@ export interface CallRoutingRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DestinationExtension'
+       *   display name: 'CrosswalkEdgeId'
        */
-      destinationExtension: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Disposition'
-       */
-      disposition: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,15 +217,33 @@ export interface CallRoutingRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OriginatingNumber'
+       *   display name: 'MappingRelation'
        */
-      originatingNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RoutingId'
+       *   display name: 'OntologyVerificationState'
        */
-      routingId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -253,21 +257,21 @@ export interface CallRoutingRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CallRoutingRecord';
+    rid: 'ri.Isco4223CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'routingId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CallRoutingRecord = {
+export const Isco4223CrosswalkEdge = {
   type: 'object',
-  apiName: 'CallRoutingRecord',
+  apiName: 'Isco4223CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'routingId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CallRoutingRecord',
+    rid: 'ri.Isco4223CrosswalkEdge',
   },
-} satisfies CallRoutingRecord & { internalDoNotUseMetadata: { rid: string } } as CallRoutingRecord;
+} satisfies Isco4223CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco4223CrosswalkEdge;
